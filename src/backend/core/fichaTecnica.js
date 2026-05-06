@@ -223,4 +223,5 @@ UI.elements.formFicha.onsubmit = (e) => {
 };
 
 // Inicialização
+document.getElementById('btnListView').onclick = () => UI.toggleView('list');
 document.addEventListener('DOMContentLoaded', () => UI.toggleView('list'));
