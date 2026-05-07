@@ -3,144 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Allife - Gestão de Fichas Técnicas</title>
+    <title>Allife - Gestão de Nutrição</title>
     <link rel="stylesheet" href="fichaTecnica.css">
-    <script src="/Allife/src/backend/core/fichaTecnica.js" defer></script>
+    <script type="module" src="/Allife/src/backend/core/fichaTecnica/fichaTecnicaController.js" defer></script>
 </head>
 <body>
 
     <main class="app-container">
-        <!-- HEADER DO SISTEMA -->
+        <!-- HEADER COM NAVEGAÇÃO -->
         <header class="main-header">
-            <div class="logo">Allife <span>Nutrição Colaborativa</span></div>
-            <nav>
+            <div class="logo">Allife <span>Software de Nutrição</span></div>
+            <nav class="nav-menu">
                 <button id="btnListView" class="nav-btn active">Minhas Fichas</button>
-                <button id="btnCreateView" class="nav-btn btn-primary">+ Nova Ficha</button>
+                <button id="btnCreateView" class="nav-btn btn-primary">+ Criar Nova</button>
             </nav>
         </header>
 
-        <!-- MOMENTO 1: LISTAGEM DE FICHAS -->
+        <!-- MOMENTO 1: LISTAGEM -->
         <section id="listView" class="view-section">
             <div class="section-header">
-                <h1>Fichas Técnicas de Preparação (FTP)</h1>
-                <input type="text" id="searchFicha" placeholder="Buscar ficha por nome ou categoria...">
+                <h1>Fichas Técnicas Salvas</h1>
+                <input type="text" id="searchFicha" placeholder="Filtrar fichas...">
             </div>
-            <div class="table-wrapper">
-                <table id="tableFichas">
+            <div class="table-responsive">
+                <table>
                     <thead>
                         <tr>
-                            <th>Nome da Preparação</th>
+                            <th>Nome</th>
                             <th>Categoria</th>
                             <th>Custo/Porção</th>
-                            <th>Kcal/Porção</th>
+                            <th>Energia</th>
                             <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody id="tbodyFichas">
-                        <!-- Inserido via JS -->
+                        <!-- Conteúdo gerado pelo Controller -->
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- MOMENTO 2: FORMULÁRIO DE CRIAÇÃO/EDIÇÃO -->
+        <!-- MOMENTO 2: FORMULÁRIO -->
         <section id="formView" class="view-section hidden">
-            <form id="formFicha">
-                <div class="form-header">
-                    <h2>Cadastro de Nova Ficha Técnica</h2>
+            <form id="formFicha" autocomplete="off">
+                <div class="form-sticky-header">
+                    <h2>Configuração de Preparação</h2>
                     <div class="form-actions">
                         <button type="button" id="btnCancel" class="btn-secondary">Cancelar</button>
-                        <button type="submit" class="btn-success">Salvar Ficha</button>
+                        <button type="submit" class="btn-success">Finalizar e Salvar</button>
                     </div>
                 </div>
 
                 <div class="grid-layout">
-                    <!-- Bloco 1: Identificação -->
+                    <!-- Identificação Principal -->
                     <fieldset class="card">
-                        <legend>Identificação e Rendimento</legend>
+                        <legend>Dados Básicos</legend>
                         <div class="input-group">
-                            <label for="nome">Nome da Preparação *</label>
-                            <input type="text" id="nome" required placeholder="Ex: Arroz à Grega">
+                            <label for="nome">Nome da Receita</label>
+                            <input type="text" id="nome" required placeholder="Ex: Patinho ao Molho">
                         </div>
                         <div class="input-row">
                             <div class="input-group">
                                 <label for="categoria">Categoria</label>
                                 <select id="categoria">
-                                    <option value="acompanhamento">Acompanhamento</option>
-                                    <option value="prato_principal">Prato Principal</option>
-                                    <option value="guarnicao">Guarnição</option>
-                                    <option value="sobremesa">Sobremesa</option>
+                                    <option value="Acompanhamento">Acompanhamento</option>
+                                    <option value="Prato Principal">Prato Principal</option>
+                                    <option value="Sobremesa">Sobremesa</option>
                                 </select>
                             </div>
                             <div class="input-group">
-                                <label for="rendimento">Rendimento (Porções)</label>
+                                <label for="rendimento">Rendimento (Doses/Porções)</label>
                                 <input type="number" id="rendimento" value="1" min="1">
                             </div>
                         </div>
                     </fieldset>
 
-                    <!-- Bloco 2: Seleção de Alimentos (O Coração da sua solicitação) -->
-                    <fieldset class="card full-width">
-                        <legend>Ingredientes e Composição</legend>
-                        <div class="search-box">
-                            <input type="text" id="searchAlimento" placeholder="Digite o nome do alimento para buscar no banco...">
-                            <div id="search-results" class="dropdown-results hidden"></div>
-                        </div>
-
-                        <table id="tableIngredientes">
-                            <thead>
-                                <tr>
-                                    <th>Ingrediente</th>
-                                    <th>Peso Bruto (g)</th>
-                                    <th>FC</th>
-                                    <th>Peso Líquido (g)</th>
-                                    <th>Custo Unit. (R$)</th>
-                                    <th>Kcal</th>
-                                    <th>Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbodyIngredientes">
-                                <!-- Linhas de ingredientes inseridas aqui -->
-                            </tbody>
-                        </table>
-                        <p class="info-text">Dica: Selecione um alimento para preencher os dados automaticamente.</p>
-                    </fieldset>
-
-                    <!-- Bloco 3: Operacional -->
-                    <fieldset class="card">
-                        <legend>Modo de Preparo e Equipamentos</legend>
-                        <div class="input-group">
-                            <label for="preparo">Modo de Preparo</label>
-                            <textarea id="preparo" rows="5" placeholder="Descreva o passo a passo..."></textarea>
-                        </div>
-                        <div class="input-group">
-                            <label for="equipamentos">Equipamentos Necessários</label>
-                            <input type="text" id="equipamentos" placeholder="Ex: Forno combinado, Processador">
-                        </div>
-                    </fieldset>
-
-                    <!-- Bloco 4: Resumo Financeiro/Nutricional (Automático) -->
+                    <!-- Resumo em Tempo Real -->
                     <fieldset class="card summary-card">
-                        <legend>Resumo da Receita (Automático)</legend>
+                        <legend>Indicadores Automáticos</legend>
                         <div class="summary-grid">
                             <div class="summary-item">
-                                <span>Custo Total:</span>
+                                <small>Custo Total</small>
                                 <strong id="totalCusto">R$ 0,00</strong>
                             </div>
                             <div class="summary-item">
-                                <span>Custo por Porção:</span>
+                                <small>Custo/Dose</small>
                                 <strong id="totalCustoPorcao">R$ 0,00</strong>
                             </div>
                             <div class="summary-item">
-                                <span>Kcal Total:</span>
+                                <small>Energia Total</small>
                                 <strong id="totalKcal">0 kcal</strong>
                             </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Gestão de Ingredientes -->
+                    <fieldset class="card full-width">
+                        <legend>Composição Nutricional e Custos</legend>
+                        <div class="ingredients-toolbar">
+                            <div class="search-container">
+                                <input type="text" id="searchAlimento" placeholder="Buscar alimento no banco...">
+                                <div id="search-results" class="search-dropdown hidden"></div>
+                            </div>
+                            <button type="button" id="btnManualIngrediente" class="btn-outline">+ Adicionar Manual</button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="tableIngredientes">
+                                <thead>
+                                    <tr>
+                                        <th>Ingrediente</th>
+                                        <th>P. Bruto (g)</th>
+                                        <th>FC</th>
+                                        <th>P. Líquido (g)</th>
+                                        <th>Custo/kg (R$)</th>
+                                        <th>Kcal</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyIngredientes"></tbody>
+                            </table>
+                        </div>
+                    </fieldset>
+
+                    <!-- Operacional -->
+                    <fieldset class="card full-width">
+                        <legend>Processo Operacional</legend>
+                        <div class="input-group">
+                            <label for="preparo">Modo de Preparo Detalhado</label>
+                            <textarea id="preparo" placeholder="Descreva as etapas de higienização, corte e cocção..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="equipamentos">Equipamentos e Utensílios</label>
+                            <input type="text" id="equipamentos" placeholder="Ex: GN 1/1, Forno de Lastro, Mixer">
                         </div>
                     </fieldset>
                 </div>
             </form>
         </section>
     </main>
+
 
 </body>
 </html>
