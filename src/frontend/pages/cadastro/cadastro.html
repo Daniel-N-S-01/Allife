@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Login | Entrar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 360px;
+            padding: 40px;
+            background: white;
+            /* Sombra sutil que destaca o card do fundo */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #efefef;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        /* O destaque vem aqui: efeito de foco elevado */
+        input:focus {
+            border-color: #1a1a1a;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(26, 26, 26, 0.05);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 14px;
+            background-color: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover {
+            background-color: #000;
+            transform: translateY(-1px);
+        }
+
+        .footer-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>LOGIN</h2>
+        
+        <form action="#">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="E-mail" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Senha" required>
+            </div>
+
+            <button type="submit">Entrar na conta</button>
+            
+            <a href="#" class="footer-link">Esqueceu a senha?</a>
+        </form>
+    </div>
+
+</body>
+</html>
