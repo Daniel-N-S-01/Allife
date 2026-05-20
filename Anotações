@@ -1,0 +1,44 @@
+- Criação de uma API Rest em Python -
+
+! Objetivo: Retornar um JSON com base de uma API de macronutrientes e retornar ao front-end.
+- Fazer requisições
+- Criar servidor HTTP
+- Trabalhar com JSON
+- Tratar URL
+
+--------------------------------
+
+! Bibliotecas:
+- Requests
+- OS
+- Urllib.parse
+- JSON
+- http.server
+
+--------------------------------
+
+! API = "OpenFoodFacts.com"
+
+Passos para o código funcionar:
+
+*Instalar locamente usando terminal: 
+
+- pip install openfoodfacts
+
+Ativar a env no CMD
+
+usar: 
+# venv\Scripts\activate
+
+Deve aparecer:
+
+# (venv) C:\Users\SeuPC\EsseProjeto>
+
+*Instale o requests *DENTRO* da env
+
+- # pip install python-dotenv requests
+
+para rodar o servidor basta usar o comando:
+
+- python server.py
+
