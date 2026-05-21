@@ -3,23 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Allife - Gestão de Nutrição</title>
+    <title>Allife - Fichas Técnicas</title>
     <link rel="stylesheet" href="fichaTecnica.css">
-    <script type="module" src="/Allife/src/backend/core/fichaTecnica/fichaTecnicaController.js" defer></script>
 </head>
 <body>
-
     <main class="app-container">
-        <!-- HEADER COM NAVEGAÇÃO -->
         <header class="main-header">
             <div class="logo">Allife <span>Software de Nutrição</span></div>
             <nav class="nav-menu">
                 <button id="btnListView" class="nav-btn active">Minhas Fichas</button>
+                <a href="../calendario/calendario.html" class="nav-btn" style="text-decoration: none;">Plano de Produção</a>
                 <button id="btnCreateView" class="nav-btn btn-primary">+ Criar Nova</button>
             </nav>
         </header>
 
-        <!-- MOMENTO 1: LISTAGEM -->
         <section id="listView" class="view-section">
             <div class="section-header">
                 <h1>Fichas Técnicas Salvas</h1>
@@ -37,13 +34,11 @@
                         </tr>
                     </thead>
                     <tbody id="tbodyFichas">
-                        <!-- Conteúdo gerado pelo Controller -->
-                    </tbody>
+                        </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- MOMENTO 2: FORMULÁRIO -->
         <section id="formView" class="view-section hidden">
             <form id="formFicha" autocomplete="off">
                 <div class="form-sticky-header">
@@ -55,7 +50,6 @@
                 </div>
 
                 <div class="grid-layout">
-                    <!-- Identificação Principal -->
                     <fieldset class="card">
                         <legend>Dados Básicos</legend>
                         <div class="input-group">
@@ -78,10 +72,9 @@
                         </div>
                     </fieldset>
 
-                    <!-- Resumo em Tempo Real -->
                     <fieldset class="card summary-card">
-                        <legend>Indicadores Automáticos</legend>
-                        <div class="summary-grid">
+                        <legend>Indicadores Automáticos Totais</legend>
+                        <div class="summary-grid" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));">
                             <div class="summary-item">
                                 <small>Custo Total</small>
                                 <strong id="totalCusto">R$ 0,00</strong>
@@ -91,18 +84,33 @@
                                 <strong id="totalCustoPorcao">R$ 0,00</strong>
                             </div>
                             <div class="summary-item">
-                                <small>Energia Total</small>
+                                <small>Calorias</small>
                                 <strong id="totalKcal">0 kcal</strong>
+                            </div>
+                            <div class="summary-item">
+                                <small>Proteínas</small>
+                                <strong id="totalProteinas">0 g</strong>
+                            </div>
+                            <div class="summary-item">
+                                <small>Carboidratos</small>
+                                <strong id="totalCarboidratos">0 g</strong>
+                            </div>
+                            <div class="summary-item">
+                                <small>Gorduras</small>
+                                <strong id="totalGorduras">0 g</strong>
+                            </div>
+                            <div class="summary-item">
+                                <small>Fibras</small>
+                                <strong id="totalFibras">0 g</strong>
                             </div>
                         </div>
                     </fieldset>
 
-                    <!-- Gestão de Ingredientes -->
                     <fieldset class="card full-width">
                         <legend>Composição Nutricional e Custos</legend>
                         <div class="ingredients-toolbar">
                             <div class="search-container">
-                                <input type="text" id="searchAlimento" placeholder="Buscar alimento no banco...">
+                                <input type="text" id="searchAlimento" placeholder="Buscar ingrediente na base de dados (FatSecret)...">
                                 <div id="search-results" class="search-dropdown hidden"></div>
                             </div>
                             <button type="button" id="btnManualIngrediente" class="btn-outline">+ Adicionar Manual</button>
@@ -113,11 +121,15 @@
                                 <thead>
                                     <tr>
                                         <th>Ingrediente</th>
-                                        <th>P. Bruto (g)</th>
+                                        <th>P. Bruto</th>
                                         <th>FC</th>
-                                        <th>P. Líquido (g)</th>
-                                        <th>Custo/kg (R$)</th>
+                                        <th>P. Líq</th>
+                                        <th>Custo/kg</th>
                                         <th>Kcal</th>
+                                        <th>Prot</th>
+                                        <th>Carb</th>
+                                        <th>Gord</th>
+                                        <th>Fibras</th>
                                         <th></th>
                                     </tr>
                                 </thead>
@@ -126,7 +138,6 @@
                         </div>
                     </fieldset>
 
-                    <!-- Operacional -->
                     <fieldset class="card full-width">
                         <legend>Processo Operacional</legend>
                         <div class="input-group">
@@ -143,6 +154,6 @@
         </section>
     </main>
 
-
+    <script type="module" src="../../../backend/core/fichaTecnica/fichaTecnicaController.js"></script>
 </body>
 </html>

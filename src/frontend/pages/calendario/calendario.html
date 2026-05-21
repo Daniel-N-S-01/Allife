@@ -3,23 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendário Acadêmico - Prototipagem</title>
-    <link rel="stylesheet" href="calendario.css">
-    <script src="/Allife/src/backend/core/calendario.js" defer></script>
+    <title>Allife - Plano de Produção</title>
+    <link rel="stylesheet" href="../fichaTecnica/fichaTecnica.css"> <link rel="stylesheet" href="calendario.css">
 </head>
 <body>
-
-    <main class="calendar-container">
-        <header class="calendar-header">
-            <button id="prevMonth" aria-label="Mês anterior">&lt;</button>
-            <h3 id="monthDisplay"></h3>
-            <button id="nextMonth" aria-label="Próximo mês">&gt;</button>
+    <main class="app-container">
+        <header class="main-header">
+            <div class="logo">Allife <span>Plano de Produção</span></div>
+            <nav class="nav-menu">
+                <a href="../fichaTecnica/fichaTecnica.html" class="nav-btn" style="text-decoration: none;">Fichas Técnicas</a>
+                <button class="nav-btn active">Plano Semanal</button>
+            </nav>
         </header>
-        
-        <div class="calendar-grid" id="calendarGrid">
-            <!-- Gerado dinamicamente pelo script.js -->
+
+        <section class="view-section">
+            <div class="section-header">
+                <h1>Cardápio Semanal</h1>
+                <button id="btnGerarLista" class="btn-success">🛒 Gerar Lista de Compras</button>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid">
+                </div>
+        </section>
+
+        <section id="shoppingListSection" class="view-section hidden">
+            <div class="card full-width">
+                <div class="section-header">
+                    <h2>Consolidado de Insumos da Semana</h2>
+                    <button id="btnFecharLista" class="btn-secondary">Fechar Lista</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ingrediente</th>
+                                <th>Peso Líquido Total</th>
+                                <th>Custo Estimado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyShoppingList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div id="modalSelectFicha" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Adicionar ao Cardápio</h3>
+                    <button id="btnCloseModal" class="btn-close">X</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>Selecione a Preparação:</label>
+                        <select id="selectFicha" class="full-width"></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnRemoverFicha" class="btn-danger hidden">Remover Atual</button>
+                    <button id="btnConfirmarFicha" class="btn-primary">Confirmar</button>
+                </div>
+            </div>
         </div>
     </main>
-]
+
+    <script type="module" src="../../../backend/core/calendario/calendarioController.js"></script>
 </body>
 </html>

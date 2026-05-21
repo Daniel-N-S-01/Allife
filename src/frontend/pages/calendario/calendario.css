@@ -1,96 +1,115 @@
-:root {
-    --primary-color: #2563eb;
-    --bg-color: #f8fafc;
-    --white: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #94a3b8;
-    --border-color: #e2e8f0;
-    --today-bg: #dbeafe;
-    --hover-bg: #f1f5f9;
-}
-
-body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-}
-
-.calendar-container {
-    background: var(--white);
-    border-radius: 12px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    width: 380px;
-    border: 1px solid var(--border-color);
-    overflow: hidden;
-}
-
-.calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    background: var(--primary-color);
-    color: var(--white);
-}
-
-.calendar-header button {
-    background: rgba(255, 255, 255, 0.15);
-    border: none;
-    color: var(--white);
-    padding: 8px 12px;
-    cursor: pointer;
-    border-radius: 6px;
-    font-weight: bold;
-    transition: background 0.3s ease;
-}
-
-.calendar-header button:hover {
-    background: rgba(255, 255, 255, 0.25);
-}
+/* Herda a maioria das variáveis e componentes do fichaTecnica.css */
 
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.day-column {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.day-header {
     text-align: center;
-}
-
-.weekday {
     font-weight: 600;
-    font-size: 0.75rem;
-    padding: 12px 0;
-    background: var(--hover-bg);
-    color: var(--text-muted);
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--border-color);
+    color: var(--text-dark);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary-light);
 }
 
-.day {
-    padding: 18px 0;
-    font-size: 0.95rem;
+.meal-slot {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: center;
     cursor: pointer;
-    border-bottom: 1px solid var(--border-color);
-    border-right: 1px solid var(--border-color);
     transition: all 0.2s;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
-.day:nth-child(7n) { border-right: none; }
-
-.day:hover {
-    background: var(--hover-bg);
+.meal-slot:hover {
+    border-color: var(--primary-color);
+    background: #eff6ff;
 }
 
-.today {
-    background: var(--today-bg);
+.meal-slot.filled {
+    background: var(--primary-light);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-dark);
+}
+
+.meal-slot .meal-title {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.meal-slot.filled .meal-title {
     color: var(--primary-color);
-    font-weight: 800;
 }
 
-.other-month {
-    color: var(--text-muted);
-    opacity: 0.4;
+.meal-slot .recipe-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius);
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #6b7280;
 }

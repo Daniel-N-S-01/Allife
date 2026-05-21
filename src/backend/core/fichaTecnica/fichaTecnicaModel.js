@@ -1,45 +1,58 @@
-
 /**
- * Allife - Core Logic
- * Responsável por cálculos, modelos de dados e mocks.
+ * Allife - Core Logic (Model)
+ * Responsável estritamente pela matemática e regras da Ficha Técnica.
  */
-
-// Banco de dados simulado (Imutável)
-export const FoodDatabase = [
-    { id: 1, nome: "Arroz Integral", fc: 1.15, custoKg: 8.50, kcal100g: 130 },
-    { id: 2, nome: "Feijão Preto", fc: 1.05, custoKg: 9.00, kcal100g: 77 },
-    { id: 3, nome: "Patinho Bovino", fc: 1.20, custoKg: 38.00, kcal100g: 219 },
-    { id: 4, nome: "Cebola Branca", fc: 1.10, custoKg: 4.20, kcal100g: 40 }
-];
 
 export class FichaCalculator {
     /**
-     * Engine de cálculo centralizada
-     * PL = PB / FC
+     * Calcula as propriedades dinâmicas de um ingrediente individual.
      */
-    static calculateIngredient(pb, fc, custoKg, kcal100g) {
-        const pl = pb / (fc || 1);
-        const custo = (pb / 1000) * (custoKg || 0);
-        const kcal = (pl / 100) * (kcal100g || 0);
+    static calculateIngredient(pb, fc, custoKg, macros100g) {
+        const fator = parseFloat(fc) > 0 ? parseFloat(fc) : 1;
+        const pesoBruto = parseFloat(pb) || 0;
+        
+        // Peso Líquido e Custo
+        const pl = pesoBruto / fator;
+        const custo = (pesoBruto / 1000) * (parseFloat(custoKg) || 0);
+        
+        // Fator multiplicador baseado em 100g
+        const proporcao = pl / 100;
 
         return {
             pl: parseFloat(pl.toFixed(2)),
             custo: parseFloat(custo.toFixed(2)),
-            kcal: parseFloat(kcal.toFixed(2))
+            kcal: parseFloat((proporcao * (macros100g?.calorias || 0)).toFixed(2)),
+            proteinas: parseFloat((proporcao * (macros100g?.proteinas || 0)).toFixed(2)),
+            carboidratos: parseFloat((proporcao * (macros100g?.carboidratos || 0)).toFixed(2)),
+            gorduras: parseFloat((proporcao * (macros100g?.gorduras || 0)).toFixed(2)),
+            fibras: parseFloat((proporcao * (macros100g?.fibras || 0)).toFixed(2))
         };
     }
 
+    /**
+     * Consolida os somatórios financeiros e calóricos de toda a ficha técnica.
+     */
     static calculateTotals(ingredientes, rendimento) {
-        const totals = ingredientes.reduce((acc, curr) => {
-            acc.custo += curr.custo;
-            acc.kcal += curr.kcal;
+        const divisor = parseInt(rendimento) > 0 ? parseInt(rendimento) : 1;
+        
+        const totals = ingredientes.reduce((acc, ing) => {
+            acc.custo += ing.custo || 0;
+            acc.kcal += ing.kcal || 0;
+            acc.proteinas += ing.proteinas || 0;
+            acc.carboidratos += ing.carboidratos || 0;
+            acc.gorduras += ing.gorduras || 0;
+            acc.fibras += ing.fibras || 0;
             return acc;
-        }, { custo: 0, kcal: 0 });
+        }, { custo: 0, kcal: 0, proteinas: 0, carboidratos: 0, gorduras: 0, fibras: 0 });
 
         return {
             totalCusto: totals.custo,
-            custoPorcao: totals.custo / (rendimento || 1),
-            totalKcal: totals.kcal
+            custoPorcao: totals.custo / divisor,
+            totalKcal: totals.kcal,
+            totalProteinas: totals.proteinas,
+            totalCarboidratos: totals.carboidratos,
+            totalGorduras: totals.gorduras,
+            totalFibras: totals.fibras
         };
     }
 }
